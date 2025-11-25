@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Selection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">💻</div>
+                    <div>
+                        <h1>Program Selection</h1>
+                        <p class="subtitle">Select students for technical programs - 2 students per program</p>
+                    </div>
+                </div>
+                <button class="admin-btn" id="adminBtn">Admin Dashboard</button>
+            </div>
+        </header>
+        
+        <div class="program-list">
+            <h3>Available Programs:</h3>
+            <ol>
+                <li><strong>Program 1:</strong> College Website with Advanced HTML</li>
+                <li><strong>Program 2:</strong> Countries Details with HTML</li>
+                <li><strong>Program 3:</strong> Bullets, Numbers and Tables</li>
+                <li><strong>Program 4:</strong> Frames and Frameset</li>
+                <li><strong>Program 5:</strong> Bio Data Creation</li>
+                <li><strong>Program 6:</strong> Registration Form (HTML & PHP)</li>
+                <li><strong>Program 7:</strong> Customer Details with Validation (PHP)</li>
+                <li><strong>Program 8:</strong> Prime Number Finder (PHP)</li>
+            </ol>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="programs">Program Selection</div>
+            <div class="tab" data-tab="dashboard">Program Dashboard</div>
+        </div>
+        
+        <!-- Program Selection Tab -->
+        <div class="tab-content active" id="programs-tab">
+            <h2>Select Program and Students</h2>
+            <p>Choose a program and assign two students to it. Each program can only have two students.</p>
+            
+            <form id="programSelectionForm">
+                <div class="form-group">
+                    <label for="programName" class="required">Program Name:</label>
+                    <select id="programName" name="programName" required>
+                        <option value="" disabled selected>Select a program</option>
+                        <option value="1">Program 1: College Website with Advanced HTML</option>
+                        <option value="2">Program 2: Countries Details with HTML</option>
+                        <option value="3">Program 3: Bullets, Numbers and Tables</option>
+                        <option value="4">Program 4: Frames and Frameset</option>
+                        <option value="5">Program 5: Bio Data Creation</option>
+                        <option value="6">Program 6: Registration Form (HTML & PHP)</option>
+                        <option value="7">Program 7: Customer Details with Validation (PHP)</option>
+                        <option value="8">Program 8: Prime Number Finder (PHP)</option>
+                    </select>
+                    <div class="error-message" id="programNameError">Please select a program</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="student1" class="required">Student Name 1:</label>
+                    <input type="text" id="student1" name="student1" placeholder="Enter full name" required>
+                    <div class="error-message" id="student1Error">Please enter student name</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="student2" class="required">Student Name 2:</label>
+                    <input type="text" id="student2" name="student2" placeholder="Enter full name" required>
+                    <div class="error-message" id="student2Error">Please enter student name</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="studentEmail1">Student 1 Email (optional):</label>
+                    <input type="email" id="studentEmail1" name="studentEmail1" placeholder="Enter email address">
+                </div>
+                
+                <div class="form-group">
+                    <label for="studentEmail2">Student 2 Email (optional):</label>
+                    <input type="email" id="studentEmail2" name="studentEmail2" placeholder="Enter email address">
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Assign Students to Program</button>
+            </form>
+            
+            <div class="program-list" id="programList">
+                <!-- Program list will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Program Dashboard Tab -->
+        <div class="tab-content" id="dashboard-tab">
+            <h2>Program Dashboard</h2>
+            <p>Overview of all programs and their assigned students.</p>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-label">Total Programs</div>
+                    <div class="stat-value" id="totalPrograms">8</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Assigned Programs</div>
+                    <div class="stat-value" id="assignedPrograms">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Assigned Students</div>
+                    <div class="stat-value" id="assignedStudents">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Available Slots</div>
+                    <div class="stat-value" id="availableSlots">16</div>
+                </div>
+            </div>
+            
+            <div id="programDashboard">
+                <!-- Program dashboard will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Admin Modal -->
+        <div class="modal" id="adminModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Admin Dashboard</h3>
+                    <button class="close-btn" id="closeAdminModal">&times;</button>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Admin Password:</label>
+                    <input type="password" id="adminPassword" placeholder="Enter admin password">
+                </div>
+                <div class="error-message" id="adminPasswordError">Incorrect password</div>
+                <button class="btn btn-primary" id="loginAdmin">Login</button>
+                
+                <div id="adminPanel" style="display: none; margin-top: 20px;">
+                    <h3>Export Data</h3>
+                    <p>Download program assignments and student data.</p>
+                    <button class="btn btn-secondary" id="exportPrograms">Export Program Data</button>
+                    <button class="btn btn-secondary" id="exportStudents">Export Student Data</button>
+                    
+                    <h3 style="margin-top: 20px;">Reset System</h3>
+                    <p>Clear all program assignments.</p>
+                    <button class="btn btn-secondary" id="resetSystem">Reset System</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>College Program Selection System &copy; 2025 | Designed By 💗NOBITA💗</p>
+        </div>
+    </div>
+
+    <script src="pass.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
